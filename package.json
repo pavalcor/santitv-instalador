@@ -1,0 +1,10 @@
+{
+  "name": "santitv-instalador",
+  "version": "1.0.0",
+  "description": "Instala SantiTV desde TizenBrew",
+  "packageType": "app",
+  "appName": "Instalar SantiTV",
+  "appPath": "app/index.html",
+  "serviceFile": "service.js",
+  "keys": []
+}

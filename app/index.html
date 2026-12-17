@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1920"><title>Instalar SantiTV</title>
+<style>body{margin:0;background:#0c1017;color:#eef1f6;font-family:Arial,sans-serif;padding:120px 160px;font-size:34px}h1{font-size:76px;margin:0 0 40px}h1 i{font-style:normal;color:#ff4655}#s{font-size:44px;margin-bottom:40px}pre{font-size:24px;line-height:34px;color:#a3aec0;white-space:pre-wrap;max-height:520px;overflow:hidden}</style></head>
+<body><h1>Instalar Santi<i>TV</i></h1><div id="s">Iniciando…</div><pre id="l"></pre>
+<script>
+var n = 0;
+function poll(){
+  var x = new XMLHttpRequest(); x.open('GET', 'http://127.0.0.1:8097/estado?' + Date.now()); x.timeout = 4000;
+  x.onload = function(){ var d; try { d = JSON.parse(x.responseText); } catch (e) { return again(); } document.getElementById('s').textContent = d.estado; document.getElementById('l').textContent = d.log.slice(-14).join('\n'); if (!d.fin) again(); };
+  x.onerror = x.ontimeout = function(){ if (++n === 25) document.getElementById('s').textContent = 'El servicio no arrancó. Cierra TizenBrew del todo y vuelve a abrir este módulo.'; again(); };
+  x.send();
+}
+function again(){ setTimeout(poll, 800); }
+document.addEventListener('keydown', function(e){ if (e.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (x) {} } });
+poll();
+</script></body></html>

@@ -1,9 +1,9 @@
 {
   "name": "santitv-instalador",
-  "version": "1.1.5",
-  "description": "Instala SantiTV desde TizenBrew",
+  "version": "1.2.0",
+  "description": "Instala SantiTV y un icono para TizenTube desde TizenBrew",
   "packageType": "app",
-  "appName": "Instalar SantiTV",
+  "appName": "Instalar SantiTV y TizenTube",
   "appPath": "app/index.html",
   "serviceFile": "service.js",
   "keys": []
